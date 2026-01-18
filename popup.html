@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Tab Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🤖 AI Tab Manager</h1>
+      <p class="subtitle">Intelligent tab organization</p>
+      <button id="settingsToggle" class="settings-btn" title="Settings">⚙️</button>
+    </header>
+
+    <!-- Main View -->
+    <div id="mainView" class="view">
+      <div class="search-section">
+        <input type="text" id="searchInput" placeholder="Search tabs or closed tab history..." class="search-input">
+        <div class="search-tabs">
+          <button id="searchOpenTab" class="search-tab active">Open Tabs</button>
+          <button id="searchMemoryTab" class="search-tab">Memory (Closed)</button>
+        </div>
+      </div>
+
+      <div class="stats-section">
+        <div class="stat-card">
+          <div class="stat-value" id="totalTabs">0</div>
+          <div class="stat-label">Total</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="inactiveTabs">0</div>
+          <div class="stat-label">Inactive</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="duplicateTabs">0</div>
+          <div class="stat-label">Duplicates</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="memoryCount">0</div>
+          <div class="stat-label">Memory</div>
+        </div>
+      </div>
+
+      <div class="actions-section">
+        <div class="action-grid">
+          <button id="groupByCategory" class="btn btn-primary" title="Group tabs by intelligent categories">
+            📁 Smart Group
+          </button>
+          <button id="closeDuplicates" class="btn btn-warning" title="Close duplicate tabs">
+            🗑️ Duplicates
+          </button>
+          <button id="closeInactive" class="btn btn-danger" title="Close inactive tabs">
+            ⏰ Inactive
+          </button>
+          <button id="focusMode" class="btn btn-info" title="Enable focus mode">
+            🎯 Focus
+          </button>
+          <button id="saveSession" class="btn btn-success" title="Save current tab session">
+            💾 Save
+          </button>
+          <button id="priorityView" class="btn btn-secondary" title="View priority tabs">
+            ⭐ Priority
+          </button>
+        </div>
+      </div>
+
+      <div class="tabs-section">
+        <div class="section-header">
+          <h3>Open Tabs</h3>
+          <span id="tabCount" class="count-badge">0</span>
+        </div>
+        <div id="tabsList" class="tabs-list"></div>
+      </div>
+
+      <div class="memory-section" style="display: none;">
+        <div class="section-header">
+          <h3>Closed Tab Memory</h3>
+          <span id="memoryCountBadge" class="count-badge">0</span>
+        </div>
+        <div id="memoryList" class="tabs-list"></div>
+      </div>
+
+      <div class="sessions-section">
+        <div class="section-header">
+          <h3>Saved Sessions</h3>
+          <span id="sessionCount" class="count-badge">0</span>
+        </div>
+        <div id="sessionsList" class="sessions-list"></div>
+      </div>
+
+      <div class="related-section" style="display: none;">
+        <div class="section-header">
+          <h3>Related Tabs</h3>
+          <button id="closeRelated" class="close-section-btn">×</button>
+        </div>
+        <div id="relatedList" class="tabs-list"></div>
+      </div>
+    </div>
+
+    <!-- Settings View -->
+    <div id="settingsView" class="view" style="display: none;">
+      <div class="settings-header">
+        <button id="backToMain" class="back-btn">← Back</button>
+        <h2>Settings</h2>
+      </div>
+
+      <div class="settings-content">
+        <div class="setting-group">
+          <h3>Tab Management</h3>
+
+          <div class="setting-item">
+            <label class="switch">
+              <input type="checkbox" id="enableTabLimits">
+              <span class="slider"></span>
+            </label>
+            <div class="setting-info">
+              <div class="setting-title">Tab Limits</div>
+              <div class="setting-description">Enforce maximum number of open tabs</div>
+            </div>
+          </div>
+
+          <div class="setting-item" id="maxTabsSetting" style="display: none;">
+            <div class="setting-info">
+              <div class="setting-title">Maximum Tabs</div>
+              <input type="number" id="maxTabs" min="10" max="200" value="50" class="number-input">
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <label class="switch">
+              <input type="checkbox" id="autoCloseInactive">
+              <span class="slider"></span>
+            </label>
+            <div class="setting-info">
+              <div class="setting-title">Auto-Close Inactive</div>
+              <div class="setting-description">Automatically close inactive tabs</div>
+            </div>
+          </div>
+
+          <div class="setting-item" id="inactiveThresholdSetting" style="display: none;">
+            <div class="setting-info">
+              <div class="setting-title">Inactive After (minutes)</div>
+              <input type="number" id="inactiveThreshold" min="15" max="1440" value="60" class="number-input">
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <label class="switch">
+              <input type="checkbox" id="enableMemoryMode" checked>
+              <span class="slider"></span>
+            </label>
+            <div class="setting-info">
+              <div class="setting-title">Memory Mode</div>
+              <div class="setting-description">Save summaries of closed tabs for search</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Distraction Filter</h3>
+
+          <div class="setting-item">
+            <label class="switch">
+              <input type="checkbox" id="enableDistractionFilter">
+              <span class="slider"></span>
+            </label>
+            <div class="setting-info">
+              <div class="setting-title">Enable Filter</div>
+              <div class="setting-description">Block distracting tabs during work hours</div>
+            </div>
+          </div>
+
+          <div id="workHoursSettings" style="display: none;">
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">Work Hours</div>
+                <div class="time-range">
+                  <input type="number" id="workStart" min="0" max="23" value="9" class="time-input"> : 00
+                  <span> to </span>
+                  <input type="number" id="workEnd" min="0" max="23" value="17" class="time-input"> : 00
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">Work Days</div>
+                <div class="days-selector">
+                  <label><input type="checkbox" value="1" class="work-day" checked> Mon</label>
+                  <label><input type="checkbox" value="2" class="work-day" checked> Tue</label>
+                  <label><input type="checkbox" value="3" class="work-day" checked> Wed</label>
+                  <label><input type="checkbox" value="4" class="work-day" checked> Thu</label>
+                  <label><input type="checkbox" value="5" class="work-day" checked> Fri</label>
+                  <label><input type="checkbox" value="6" class="work-day"> Sat</label>
+                  <label><input type="checkbox" value="0" class="work-day"> Sun</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Automation</h3>
+
+          <div class="setting-item">
+            <label class="switch">
+              <input type="checkbox" id="autoGroup">
+              <span class="slider"></span>
+            </label>
+            <div class="setting-info">
+              <div class="setting-title">Auto-Group</div>
+              <div class="setting-description">Automatically group tabs by category</div>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <label class="switch">
+              <input type="checkbox" id="duplicateDetection" checked>
+              <span class="slider"></span>
+            </label>
+            <div class="setting-info">
+              <div class="setting-title">Duplicate Detection</div>
+              <div class="setting-description">Warn about duplicate tabs</div>
+            </div>
+          </div>
+        </div>
+
+        <button id="saveSettings" class="btn btn-primary full-width">Save Settings</button>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-info">
+        <span class="version">v2.0 Enhanced</span>
+        <span class="separator">•</span>
+        <span id="focusModeIndicator" style="display: none;">🎯 Focus Mode Active</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
