@@ -1,70 +1,70 @@
-# 🤖 AI Tab Manager v2.0 Enhanced
+# AI Tab Manager v2.0 Enhanced
 
 A powerful AI-powered Chrome extension for intelligent tab management, productivity optimization, and smart browser organization. Features advanced AI categorization, memory mode, focus mode, and intelligent automation.
 
-## ✨ Core Features
+## Core Features
 
-### 🎯 Smart Tab Management
+### Smart Tab Management
 - **AI-Powered Categorization**: Automatically categorizes tabs into 9 groups (Development, Social, Shopping, News, Video, Productivity, Research, Finance, Entertainment)
 - **Intelligent Auto-Naming**: Generates descriptive group names based on tab content analysis (e.g., "React Research" instead of "Development")
 - **Duplicate Detection & Removal**: Finds and eliminates duplicate tabs to free up memory
 - **Tab Search**: Real-time search through all open tabs by title or URL
 - **Session Management**: Save and restore tab sessions for different workflows
 
-### 🧠 Memory Mode
+### Memory Mode
 - **Tab Memory**: Automatically saves summaries of closed tabs
 - **Searchable History**: Search through closed tabs by content, title, or URL
 - **Quick Restore**: One-click restoration of closed tabs from memory
 - **Smart Summaries**: AI-generated summaries of tab content for easy reference
 - **100 Tab History**: Keeps track of your last 100 closed tabs
 
-### ⏰ Time-Based Management
+### Time-Based Management
 - **Auto-Close Inactive Tabs**: Automatically close tabs inactive for X minutes (configurable)
 - **Activity Tracking**: Tracks tab usage patterns and last access times
 - **Inactive Tab Detection**: Real-time statistics on inactive tabs
 - **Configurable Thresholds**: Set custom inactivity periods (15-1440 minutes)
 
-### 🎯 Focus Mode
+### Focus Mode
 - **Category-Based Focusing**: Hide all tabs except those in a specific category
 - **Distraction-Free Work**: Collapse irrelevant tabs during focused work sessions
 - **Easy Toggle**: Enable/disable with one click
 - **Visual Indicator**: Shows when focus mode is active
 - **Smart Grouping**: Automatically groups hidden tabs for easy access
 
-### ⭐ Priority Ranking
+### Priority Ranking
 - **Usage-Based Scoring**: Ranks tabs based on frequency and recency of use
 - **Smart Suggestions**: Highlights tabs you're likely to need next
 - **Priority View**: Quick access to your top 10 most important tabs
 - **Automatic Tracking**: Learns your usage patterns over time
 
-### 🔗 Related Tab Suggestions
+### Related Tab Suggestions
 - **Content Analysis**: Finds tabs related to your current tab
 - **Same Domain Detection**: Identifies tabs from the same website
 - **Keyword Matching**: Finds tabs with similar content
 - **Right-Click to Discover**: Right-click any tab to see related tabs
 - **Smart Scoring**: Ranks related tabs by relevance
 
-### 🚫 Distraction Filter
+### Distraction Filter
 - **Work Hours Configuration**: Set custom work hours and days
 - **Automatic Blocking**: Auto-closes distracting tabs during work hours
 - **Category-Based**: Filters social media, entertainment, shopping, and video sites
 - **Flexible Schedule**: Configure different schedules for different days
 - **Smart Detection**: AI identifies potentially distracting content
 
-### 📊 Tab Limits
+### Tab Limits
 - **Maximum Tab Enforcement**: Set a hard limit on open tabs
 - **Smart Selection**: Automatically closes least-used tabs when limit is reached
 - **Configurable Limits**: Set between 10-200 tabs
 - **Protection for Important Tabs**: Pinned and active tabs are never closed
 - **Memory Before Closing**: Saves tab info before auto-closing
 
-### 📈 Statistics & Analytics
+### Statistics & Analytics
 - **Real-Time Dashboards**: Track total tabs, inactive tabs, duplicates, and memory size
 - **Category Distribution**: See how tabs are distributed across categories
 - **Usage Analytics**: Monitor tab usage patterns
 - **Window Management**: Track tabs across multiple windows
 
-## 🎨 Beautiful Modern UI
+## Beautiful Modern UI
 
 - **Gradient Design**: Modern purple-blue gradient theme
 - **Responsive Interface**: Smooth animations and transitions
@@ -73,7 +73,7 @@ A powerful AI-powered Chrome extension for intelligent tab management, productiv
 - **Visual Feedback**: Toast notifications for all actions
 - **Intuitive Controls**: Easy-to-use button grid layout
 
-## 🚀 Installation
+## Installation
 
 ### Method 1: Load Unpacked Extension (Development)
 
@@ -100,7 +100,7 @@ A powerful AI-powered Chrome extension for intelligent tab management, productiv
 
 The extension will be available on the Chrome Web Store once published.
 
-## 📖 Usage Guide
+## Usage Guide
 
 ### Opening the Extension
 
@@ -109,16 +109,16 @@ The extension will be available on the Chrome Web Store once published.
 
 ### Quick Actions
 
-#### 1. Smart Group (📁)
+#### 1. Smart Group
 Groups all tabs by category with intelligent auto-generated names. Instead of generic "Development" or "Social", you'll see names like "React Research" or "LinkedIn Job Search" based on actual tab content.
 
-#### 2. Close Duplicates (🗑️)
+#### 2. Close Duplicates
 Finds and closes all duplicate tabs, keeping only one instance of each URL. Closed tabs are saved to memory for easy recovery.
 
-#### 3. Close Inactive (⏰)
+#### 3. Close Inactive
 Closes tabs that haven't been accessed for your configured threshold (default: 60 minutes). Protected tabs (pinned, active, playing audio) are never closed.
 
-#### 4. Focus Mode (🎯)
+#### 4. Focus Mode
 Hides all tabs except those in a chosen category. Perfect for deep work sessions. Choose from:
 - `development` - Coding and technical work
 - `productivity` - Documents and work tools
@@ -126,10 +126,10 @@ Hides all tabs except those in a chosen category. Perfect for deep work sessions
 - `news` - News and articles
 - `other` - Everything else
 
-#### 5. Save Session (💾)
+#### 5. Save Session
 Saves your current tab layout with a custom name. Perfect for context switching between projects or saving research sessions.
 
-#### 6. Priority View (⭐)
+#### 6. Priority View
 Shows your top 10 most frequently and recently used tabs. Great for quickly accessing your most important work.
 
 ### Advanced Features
@@ -148,7 +148,7 @@ Shows your top 10 most frequently and recently used tabs. Great for quickly acce
 
 #### Settings Configuration
 
-Access settings by clicking the ⚙️ icon in the header.
+Access settings by clicking the settings icon in the header.
 
 **Tab Management:**
 - **Tab Limits**: Enforce maximum number of open tabs (10-200)
@@ -166,7 +166,7 @@ Access settings by clicking the ⚙️ icon in the header.
 - **Auto-Group**: Automatically group new tabs by category
 - **Duplicate Detection**: Warn about duplicate tabs as they're opened
 
-## 🏗️ Architecture
+## Architecture
 
 ### File Structure
 
@@ -227,7 +227,7 @@ tab/
 - Toast notifications
 - Related tabs panel
 
-## 🔧 Technical Details
+## Technical Details
 
 ### Permissions Required
 
@@ -280,7 +280,7 @@ All data stored locally using `chrome.storage.local`:
 
 **Privacy:** No data sent to external servers. All processing happens locally.
 
-## 🎯 Use Cases
+## Use Cases
 
 ### For Developers
 - Group coding tabs by project
@@ -306,7 +306,7 @@ All data stored locally using `chrome.storage.local`:
 - Enforce focused work periods
 - Track important resources
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Extension Not Loading
 - Ensure Developer mode is enabled in `chrome://extensions/`
@@ -330,17 +330,17 @@ All data stored locally using `chrome.storage.local`:
 - Check that tabs are being closed (not just switched)
 - Look in the Memory tab to see closed tabs
 
-## 🔒 Privacy & Security
+## Privacy & Security
 
-- ✅ All data processing happens locally on your device
-- ✅ No tracking or analytics
-- ✅ No external API calls
-- ✅ Session data stored only in Chrome's local storage
-- ✅ No personal information collected or transmitted
-- ✅ Open source and transparent
-- ✅ No ads or monetization
+- All data processing happens locally on your device
+- No tracking or analytics
+- No external API calls
+- Session data stored only in Chrome's local storage
+- No personal information collected or transmitted
+- Open source and transparent
+- No ads or monetization
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Areas for contribution:
 - Machine learning-based categorization
@@ -357,24 +357,24 @@ Contributions are welcome! Areas for contribution:
 3. Test by loading unpacked in Chrome
 4. Submit a pull request with description
 
-## 📝 Changelog
+## Changelog
 
 ### v2.0 Enhanced (Current)
-- ✨ Intelligent auto-naming for tab groups
-- ✨ Memory mode with searchable tab history
-- ✨ Time-based auto-close for inactive tabs
-- ✨ Focus mode for distraction-free work
-- ✨ Priority ranking based on usage patterns
-- ✨ Related tab suggestions
-- ✨ Distraction filter for work hours
-- ✨ Tab limits with smart enforcement
-- ✨ Comprehensive settings panel
-- ✨ Enhanced statistics dashboard
-- ✨ Two-view search (open + memory)
-- ✨ Toast notifications
-- 🎨 Completely redesigned UI
-- 🔧 Activity tracking system
-- 🔧 Periodic cleanup automation
+- Intelligent auto-naming for tab groups
+- Memory mode with searchable tab history
+- Time-based auto-close for inactive tabs
+- Focus mode for distraction-free work
+- Priority ranking based on usage patterns
+- Related tab suggestions
+- Distraction filter for work hours
+- Tab limits with smart enforcement
+- Comprehensive settings panel
+- Enhanced statistics dashboard
+- Two-view search (open + memory)
+- Toast notifications
+- Completely redesigned UI
+- Activity tracking system
+- Periodic cleanup automation
 
 ### v1.0 Initial Release
 - Basic tab categorization
@@ -384,7 +384,7 @@ Contributions are welcome! Areas for contribution:
 - Basic statistics
 - Search functionality
 
-## 🎯 Future Enhancements
+## Future Enhancements
 
 ### Planned Features
 - [ ] Machine learning-based categorization
@@ -413,7 +413,7 @@ Contributions are welcome! Areas for contribution:
 - [ ] Integration with productivity tools
 - [ ] AI-powered reading recommendations
 
-## 📧 Support
+## Support
 
 For issues, questions, or suggestions:
 - Open an issue on GitHub
@@ -421,7 +421,7 @@ For issues, questions, or suggestions:
 - Provide detailed reproduction steps
 - Include Chrome version and OS
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - Built with Chrome Extension Manifest V3
 - Uses Chrome Tabs API and Tab Groups API
@@ -429,12 +429,12 @@ For issues, questions, or suggestions:
 - Icons created using base64-encoded PNGs
 - Gradient designs inspired by modern web aesthetics
 
-## 📜 License
+## License
 
 This project is open source and available under the MIT License.
 
 ---
 
-**Made with ❤️ for better productivity and tab management**
+**Made with care for better productivity and tab management**
 
-**Star ⭐ this repo if you find it useful!**
+**Star this repo if you find it useful!**
